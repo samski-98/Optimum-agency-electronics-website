@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>validate.js test page</title>
+<link rel="stylesheet" href="css/validation.css">
+<style>
+body{font-family:Arial,sans-serif;max-width:520px;margin:24px auto;padding:0 16px;color:#1a1a1a}
+label{display:block;margin-top:14px;font-weight:bold}
+input{width:100%;padding:10px;font-size:16px;box-sizing:border-box;margin-top:4px}
+button{margin-top:16px;padding:12px 18px;font-size:16px;background:#F28C28;color:#0B2A4A;border:0;cursor:pointer}
+#result{margin-top:16px}
+</style>
+</head>
+<body>
+<h1>validate.js test page</h1>
+<p>Try correct and incorrect input. Try <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> in the name box.</p>
+<div><label for="name">Full name</label><input id="name" autocomplete="off"></div>
+<div><label for="phone">Phone (M-Pesa)</label><input id="phone" placeholder="0712 345 678"></div>
+<div><label for="email">Email</label><input id="email"></div>
+<div><label for="card">Card number</label><input id="card" placeholder="4242 4242 4242 4242" autocomplete="off"></div>
+<div><label for="exp">Expiry (MM/YY)</label><input id="exp" placeholder="12/28" autocomplete="off"></div>
+<div><label for="cvv">CVV</label><input id="cvv" autocomplete="off"></div>
+<button id="check">Check all fields</button>
+<button id="mpesa">Pay KES 1,500 with M-Pesa (simulation)</button>
+<button id="cardpay">Pay with card (simulation)</button>
+<div id="result" class="status status--info" aria-live="polite">Results appear here.</div>
+<script src="js/validate.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const show = msg => { $("result").textContent = msg; };   // textContent is safe
+
+function checkAll() {
+  const rules = [
+    ["name", isValidName, "Enter your full name (letters only)."],
+    ["phone", isValidKenyanPhone, "Enter a valid phone like 0712 345 678."],
+    ["email", isValidEmail, "Enter a valid email address."],
+    ["card", isValidCardNumber, "The card number is not valid."],
+    ["exp", isValidExpiry, "Use MM/YY and a date that has not passed."],
+    ["cvv", isValidCVV, "The CVV must be 3 or 4 digits."],
+  ];
+  let ok = true;
+  for (const [id, test, msg] of rules) {
+    const good = test($(id).value);
+    setFieldError($(id), good ? "" : msg);
+    if (!good) ok = false;
+  }
+  return ok;
+}
+$("check").onclick = () => show(checkAll() ? "All fields are valid." : "Some fields need fixing.");
+$("mpesa").onclick = async () => {
+  show("Waiting for the customer to enter their PIN...");
+  const r = await simulateMpesaPush($("phone").value, 1500);
+  show(r.success ? r.message + " Ref: " + r.reference : r.message);
+};
+$("cardpay").onclick = async () => {
+  show("Processing card...");
+  const r = await simulateCardPayment({ number: $("card").value, expiry: $("exp").value, cvv: $("cvv").value });
+  $("card").value = $("cvv").value = "";                    // forget the card details straight away
+  show(r.success ? r.message + " Ref: " + r.reference + " Card ending " + r.last4 : r.message);
+};
+</script>
+</body>
+</html>
