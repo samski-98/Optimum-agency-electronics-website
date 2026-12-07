@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Page</title>
+
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+
+    <h1>Checkout</h1>
+
+
+<div class="checkout-container">
+
+    <h2>Customer Information</h2>
+
+    <form id="checkoutForm">
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name"required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email"required>
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter your phone number"required>
+
+    
+
+        <h2>Delivery Method</h2>
+
+        <div class="delivery-option">
+
+            <label>
+                <input type="radio" name="delivery" value="pickup">
+                Pickup
+            </label>
+
+            <label>
+                <input type="radio" name="delivery" value="boda">
+                Boda Boda Delivery
+            </label>
+
+        </div>
+
+<h2>Payment Method</h2>
+
+<div class="payment-option">
+
+    <label>
+        <input type="radio" name="payment" value="mpesa">
+        M-Pesa
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="card">
+        Card Payment
+    </label>
+    
+    <div id="paymentMessage"></div>
+
+</div>
+
+<h2>Order Summary</h2>
+
+<div class="order-summary">
+    
+
+<div class="summary-item">
+    <span>Subtotal</span>
+    <span id="subtotal">45000</span>
+</div>
+
+<div class="summary-item">
+    <span>Delivery Fee</span>
+    <span id="deliveryFee">0</span>
+</div>
+
+<hr>
+
+<div class="summary-total">
+    <strong>Total Amount</strong>
+    <strong id="totalAmount">45000</strong>
+</div>
+
+    
+
+</div>
+
+
+
+</div>
+
+<button type="submit" class="confirm-btn">
+    Confirm Order
+</button>
+
+</form>
+
+
+<script src="payment.js"></script>
+
+</body>
+</html>

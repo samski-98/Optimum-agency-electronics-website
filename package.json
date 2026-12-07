@@ -1,0 +1,11 @@
+{
+  "name": "security-validation-role",
+  "version": "1.0.0",
+  "description": "Validation and security tools for Optimum Agency Electronics Karatina",
+  "scripts": {
+    "test": "node tests/validate.test.js",
+    "scan": "node tools/security-check.js ."
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
