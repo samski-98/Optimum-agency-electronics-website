@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product details and shop electronics at Optimum Agency Electronics Karatina.">
+  <title>Product Details | Optimum Agency Electronics</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/products.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="page-product">
+
+  <div id="shared-header"></div>
+
+  <main class="product-page">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="products.html">Products</a>
+      <span aria-hidden="true">/</span>
+      <span id="breadcrumb-product">Product details</span>
+    </nav>
+
+    <div id="product-error" class="product-error" role="alert" hidden>
+      <h1>Product not found</h1>
+      <p>The product may have been removed or the link may be invalid.</p>
+      <a class="product-button secondary-button" href="products.html">
+        Return to catalogue
+      </a>
+    </div>
+
+    <section id="product-details" class="product-details" hidden>
+      <div class="product-image-panel">
+        <img id="product-image" src="" alt="">
+        <div id="image-placeholder" class="image-placeholder" hidden>
+          Product image unavailable
+        </div>
+      </div>
+
+      <div class="product-information">
+        <p id="product-category" class="product-category"></p>
+        <h1 id="product-name"></h1>
+        <p id="product-price" class="product-price"></p>
+
+        <p id="product-stock" class="product-stock"></p>
+        <p id="product-description" class="product-description"></p>
+
+        <div id="product-specifications" class="product-specifications" hidden>
+          <h2>Specifications</h2>
+          <dl id="specifications-list"></dl>
+        </div>
+
+        <div class="product-purchase">
+          <label for="product-quantity">Quantity</label>
+          <input
+            type="number"
+            id="product-quantity"
+            value="1"
+            min="1"
+            step="1"
+            inputmode="numeric"
+          >
+
+          <button type="button" id="add-to-cart-button" class="product-button">
+            Add to Cart
+          </button>
+        </div>
+
+        <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
+
+        <a class="back-to-products" href="products.html">
+          &larr; Continue browsing
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+
+  <script src="js/products.js"></script>
+    <script src="js/promotions.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const productId = new URLSearchParams(location.search).get("id");
+    const details = document.getElementById("product-details");
+    const error = document.getElementById("product-error");
+
+    function showError(message) {
+        details.hidden = true;
+        error.hidden = false;
+        error.querySelector("h1").textContent = message;
+    }
+
+    if (!productId || typeof getProductById !== "function") {
+        showError("Product not found");
+        return;
+    }
+
+    const product = getProductById(productId);
+
+    if (!product) {
+        showError("Product not found");
+        return;
+    }
+
+    document.title = product.name + " | Optimum Agency Electronics";
+    document.getElementById("breadcrumb-product").textContent = product.name;
+    document.getElementById("product-category").textContent = product.category || "";
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("product-price").textContent =
+        (function () {
+            const result = window.OptimumPromotions?.getBestPromotion(product, 1);
+            return result && result.discount > 0
+                ? formatPrice(Math.max(0, Number(product.price) - result.discount)) +
+                  " (was " + formatPrice(product.price) + ")"
+                : product.formattedPrice || formatPrice(product.price);
+        })();
+    document.getElementById("product-stock").textContent =
+        product.stockStatus || "Availability unavailable";
+    document.getElementById("product-description").textContent =
+        product.description || "Product details available on request.";
+
+    const image = document.getElementById("product-image");
+    const placeholder = document.getElementById("image-placeholder");
+
+    image.alt = product.alt || product.name;
+
+    image.addEventListener("error", function () {
+        image.hidden = true;
+        placeholder.hidden = false;
+    });
+
+    if (product.image) {
+        image.src = product.image;
+    } else {
+        image.hidden = true;
+        placeholder.hidden = false;
+    }
+
+    const specs = product.specifications || product.specs || {};
+    const list = document.getElementById("specifications-list");
+
+    Object.entries(specs).forEach(([key, value]) => {
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        term.textContent = key;
+        description.textContent = String(value);
+        list.append(term, description);
+    });
+
+    if (Object.keys(specs).length) {
+        document.getElementById("product-specifications").hidden = false;
+    }
+
+    details.hidden = false;
+
+    document.getElementById("add-to-cart-button").addEventListener("click", function () {
+        const quantity = Number(document.getElementById("product-quantity").value);
+        const feedback = document.getElementById("cart-feedback");
+
+        if (!Number.isSafeInteger(quantity) || quantity < 1) {
+            feedback.textContent = "Enter a valid quantity.";
+            return;
+        }
+
+        if (Number.isFinite(product.stockQuantity) && quantity > product.stockQuantity) {
+            feedback.textContent = "Only " + product.stockQuantity + " units are available.";
+            return;
+        }
+
+        if (typeof addToCart !== "function") {
+            feedback.textContent = "Cart is currently unavailable.";
+            return;
+        }
+
+        const added = addToCart(product.id, quantity);
+
+        if (!added) {
+            feedback.textContent =
+                product.isLowStock && !Number.isFinite(product.stockQuantity)
+                    ? "Stock quantity has not been confirmed. Please contact the store."
+                    : "The requested quantity exceeds available stock.";
+            return;
+        }
+
+        feedback.textContent = product.name + " added to your cart.";
+    });
+});
+</script>
+</body>
+</html>

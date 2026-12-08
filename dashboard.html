@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | Optimum Agency Electronics</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="dashboard-page">
+
+  <header class="dashboard-header">
+    <a class="dashboard-brand" href="index.html">
+      <span class="brand-mark">O</span>
+      <span>OPTIMUM <small>OWNER PORTAL</small></span>
+    </a>
+    <div class="header-actions">
+      <a href="index.html">View Store</a>
+      <button id="logoutButton" class="button button-outline" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+
+    <section id="loginSection" class="login-section">
+      <div class="login-card">
+        <span class="eyebrow">OWNER ACCESS</span>
+        <h1>Welcome back.</h1>
+        <p>Sign in to manage products, stock and giveaways.</p>
+
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required autocomplete="username">
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+
+          <button class="button button-primary button-full" type="submit">
+            Sign in to dashboard
+          </button>
+          <p id="loginMessage" class="form-message" role="status"></p>
+        </form>
+
+        <div class="demo-notice">
+          <strong>Academic demo access</strong>
+          <p>Username: <code>owner</code></p>
+          <p>Password: <code>optimum-demo</code></p>
+          <small>This frontend-only login is for demonstration, not real security.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardSection" hidden>
+
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">STORE MANAGEMENT</span>
+          <h1>Owner dashboard</h1>
+          <p>Monitor inventory and record stock movements.</p>
+        </div>
+        <span class="demo-label">DEMO MODE</span>
+      </div>
+
+      <div id="dashboardMessage" class="dashboard-message" role="status" aria-live="polite"></div>
+
+      <section class="stats-grid" aria-label="Inventory overview">
+        <article class="stat-card">
+          <span>Total products</span>
+          <strong id="totalProducts">0</strong>
+          <small>Products in catalogue</small>
+        </article>
+        <article class="stat-card">
+          <span>Confirmed stock</span>
+          <strong id="confirmedProducts">0</strong>
+          <small>Products with known quantities</small>
+        </article>
+        <article class="stat-card">
+          <span>Unconfirmed stock</span>
+          <strong id="unconfirmedProducts">0</strong>
+          <small>Require physical stock count</small>
+        </article>
+        <article class="stat-card">
+          <span>Total units</span>
+          <strong id="totalUnits">0</strong>
+          <small>Across confirmed products</small>
+        </article>
+        <article class="stat-card">
+          <span>Low stock</span>
+          <strong id="lowStockProducts">0</strong>
+          <small>Five units or fewer</small>
+        </article>
+        <article class="stat-card">
+          <span>Out of stock</span>
+          <strong id="outOfStockProducts">0</strong>
+          <small>Confirmed zero quantity</small>
+        </article>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">INVENTORY CONTROL</span>
+            <h2>Product inventory</h2>
+            <p>Update quantities after physically confirming stock.</p>
+          </div>
+          <input id="inventorySearch" class="search-input"
+                 type="search" placeholder="Search products..." aria-label="Search inventory">
+        </div>
+
+        <div class="table-wrapper">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Current stock</th>
+                <th>New quantity</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Unknown stock is displayed as unconfirmed. Enter a verified quantity to activate stock control.</p>
+      </section>
+
+      <div class="management-grid">
+
+        <section class="dashboard-panel">
+          <span class="eyebrow">CATALOGUE</span>
+          <h2>Add a product</h2>
+          <p>Create a new product listing in the store catalogue.</p>
+
+          <form id="addProductForm" class="dashboard-form">
+            <label for="newProductName">Product name</label>
+            <input id="newProductName" required maxlength="100">
+
+            <label for="newProductCategory">Category</label>
+            <select id="newProductCategory" required>
+              <option value="">Choose category</option>
+              <option>Laptops</option>
+              <option>Phones</option>
+              <option>Accessories</option>
+              <option>Desktops</option>
+              <option>Graphics Cards</option>
+              <option>Kitchen Appliances</option>
+              <option>Routers</option>
+              <option>TVs</option>
+              <option>Cables</option>
+              <option>Lighting</option>
+              <option>Personal Care</option>
+              <option>Sound Systems</option>
+            </select>
+
+            <label for="newProductDescription">Description</label>
+            <textarea id="newProductDescription" rows="3" maxlength="500"></textarea>
+
+            <label for="newProductPrice">Price (KSh)</label>
+            <input id="newProductPrice" type="number" min="1" step="1" required>
+
+            <label for="newProductStock">Opening stock quantity</label>
+            <input id="newProductStock" type="number" min="0" step="1"
+                   placeholder="Leave blank if not yet confirmed">
+
+            <label>Product image (optional)</label>
+            <div id="productImageDropzone" class="product-image-dropzone"
+                 tabindex="0" role="button"
+                 aria-label="Paste, upload or drop a product image">
+              <div id="productImagePlaceholder">
+                <strong>Paste an image here</strong>
+                <span>Click this area and press Ctrl + V, or drag an image here</span>
+                <span>JPG, PNG or WebP · Automatically compressed</span>
+              </div>
+              <img id="productImagePreview" alt="Product image preview" hidden>
+            </div>
+            <div class="product-image-actions">
+              <button type="button" class="button button-outline"
+                      id="chooseProductImage">Choose image</button>
+              <button type="button" class="button button-outline"
+                      id="removeProductImage" hidden>Remove image</button>
+            </div>
+            <input id="productImageFile" type="file"
+                   accept="image/jpeg,image/png,image/webp" hidden>
+            <input id="newProductImage" type="hidden">
+            <p id="productImageMessage" class="product-image-message"
+               aria-live="polite"></p>
+
+            <button class="button button-primary button-full" type="submit">
+              Add product
+            </button>
+          </form>
+        </section>
+
+
+      </div>
+
+
+
+    </section>
+  </main>
+
+  <footer class="dashboard-footer">
+    Optimum Agency Electronics · Owner Management Portal · Academic Prototype
+  </footer>
+
+  <script src="js/products.js"></script>
+    <script src="js/promotions.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/promotions-dashboard.js"></script>
+  <script src="js/homepage-dashboard.js"></script>
+</body>
+</html>

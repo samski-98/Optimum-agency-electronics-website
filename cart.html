@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart | Optimum Agency Electronics</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="page-cart">
+
+    <div id="shared-header"></div>
+
+    <main class="cart-page">
+        <h1>Your Shopping Cart</h1>
+
+        <p id="cart-empty" hidden>
+            Your cart is empty.
+            <a href="products.html">Browse our products</a>
+        </p>
+
+        <div id="cart-content" hidden>
+            <div id="cart-items"></div>
+
+            <section class="cart-summary">
+                <h2>Order Summary</h2>
+                <p>Items: <strong id="cart-item-count">0</strong></p>
+                <p>Subtotal: <strong id="cart-subtotal">KSh 0</strong></p>
+                <p>Promotion savings: <strong id="cart-discount">KSh 0</strong></p>
+                <p>Total: <strong id="cart-total">KSh 0</strong></p>
+                <a href="products.html" class="cart-continue">Continue Shopping</a>
+                <a href="payment.html" id="checkout-link" class="cart-checkout">
+                    Proceed to Checkout
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/promotions.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/layout.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const itemsContainer = document.getElementById("cart-items");
+        const emptyMessage = document.getElementById("cart-empty");
+        const content = document.getElementById("cart-content");
+
+        function renderCart() {
+            const cart = getCart();
+            itemsContainer.replaceChildren();
+
+            let subtotal = 0;
+            let totalDiscount = 0;
+            let itemCount = 0;
+
+            cart.forEach(function (item) {
+                const product = getProductById(item.id);
+                if (!product) return;
+
+                const quantity = Number(item.quantity);
+                if (!Number.isSafeInteger(quantity) || quantity < 1) return;
+
+                const originalLineTotal = Number(product.price) * quantity;
+                const promotion = window.OptimumPromotions?.getBestPromotion(
+                    product,
+                    quantity
+                );
+
+                const lineDiscount = promotion
+                    ? Math.min(originalLineTotal, Math.max(0, promotion.discount))
+                    : 0;
+
+                const lineTotal = originalLineTotal - lineDiscount;
+
+                subtotal += originalLineTotal;
+                totalDiscount += lineDiscount;
+                itemCount += quantity;
+
+                const row = document.createElement("article");
+                row.className = "cart-item";
+
+                const image = document.createElement("img");
+                image.src = product.image || "";
+                image.alt = product.alt || product.name;
+                image.addEventListener("error", function () {
+                    image.hidden = true;
+                });
+
+                const info = document.createElement("div");
+                info.className = "cart-item-info";
+
+                const name = document.createElement("h2");
+                name.textContent = product.name;
+
+                const price = document.createElement("p");
+                price.textContent = formatPrice(product.price) + " each";
+
+                if (promotion && lineDiscount > 0) {
+                    price.textContent += " · " + promotion.promotion.name;
+
+                    const saving = document.createElement("p");
+                    saving.className = "promotion-label";
+                    saving.textContent =
+                        "You save " + formatPrice(lineDiscount);
+                    info.appendChild(saving);
+                }
+
+                const quantityLabel = document.createElement("label");
+                quantityLabel.textContent = "Quantity ";
+
+                const quantityInput = document.createElement("input");
+                quantityInput.type = "number";
+                quantityInput.min = "1";
+                quantityInput.step = "1";
+                quantityInput.value = String(quantity);
+                quantityInput.className = "cart-quantity";
+                quantityInput.setAttribute("aria-label", "Quantity for " + product.name);
+
+                quantityInput.addEventListener("change", function () {
+                    const nextQuantity = Number(quantityInput.value);
+
+                    if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1) {
+                        quantityInput.value = String(quantity);
+                        return;
+                    }
+
+                    if (
+                        (product.isLowStock &&
+                         !Number.isFinite(product.stockQuantity)) ||
+                        (Number.isFinite(product.stockQuantity) &&
+                         nextQuantity > product.stockQuantity)
+                    ) {
+                        quantityInput.value = String(quantity);
+                        alert(
+                            product.isLowStock && !Number.isFinite(product.stockQuantity)
+                                ? "The stock quantity for this product has not been confirmed."
+                                : "Only " + product.stockQuantity + " units are available."
+                        );
+                        return;
+                    }
+
+                    const updated = getCart().map(function (entry) {
+                        if (String(entry.id) === String(product.id)) {
+                            return { ...entry, quantity: nextQuantity };
+                        }
+                        return entry;
+                    });
+
+                    saveCart(updated);
+                    updateCartCountUI();
+                    renderCart();
+                });
+
+                quantityLabel.appendChild(quantityInput);
+
+                const line = document.createElement("p");
+                line.className = "cart-line-total";
+                line.textContent = "Total: " + formatPrice(lineTotal);
+
+                if (lineDiscount > 0) {
+                    line.textContent +=
+                        " (was " + formatPrice(originalLineTotal) + ")";
+                }
+
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "cart-remove";
+                remove.textContent = "Remove";
+                remove.addEventListener("click", function () {
+                    removeFromCart(product.id);
+                    renderCart();
+                });
+
+                info.append(name, price, quantityLabel, line, remove);
+                row.append(image, info);
+                itemsContainer.appendChild(row);
+            });
+
+            const isEmpty = itemCount === 0;
+            emptyMessage.hidden = !isEmpty;
+            content.hidden = isEmpty;
+
+            document.getElementById("cart-item-count").textContent = itemCount;
+            document.getElementById("cart-subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("cart-discount").textContent =
+                "-" + formatPrice(totalDiscount);
+
+            document.getElementById("cart-total").textContent =
+                formatPrice(Math.max(0, subtotal - totalDiscount));
+        }
+
+        renderCart();
+    });
+    </script>
+</body>
+</html>

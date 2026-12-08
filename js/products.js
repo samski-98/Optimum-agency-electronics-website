@@ -100,7 +100,7 @@ const inventory = [
     formattedPrice: "KSh 150",
     stockStatus: "In Stock",
     isLowStock: false,
-    image: "images/AUX.jpg",
+    image: "images/AUX_image.jpg",
     alt: "AUX Cable"
   },
   {
@@ -329,7 +329,7 @@ const inventory = [
     name: "Tenda Router",
     category: "Routers",
     description: "High-performance router for reliable Wi-Fi connectivity",
-    bandwith: "2.4GHz",
+    bandwidth: "2.4GHz",
     ports: 6,
     powerSource: "DC",
     price: 1600,
@@ -396,7 +396,7 @@ const inventory = [
     description: "High-quality sound system for immersive audio experience",
     rated: "580W",
     channels: "5.1 channel",
-    connectivty: "Bluetooth",
+    connectivity: "Bluetooth",
     price: 50000,
     currency: "KSh",
     formattedPrice: "KSh 50,000",
@@ -434,7 +434,7 @@ const inventory = [
     formattedPrice: "KSh 62,000",
     stockStatus: "Low Stock",
     stockQuantity: "2 units",
-    isLowStock: "true",
+    isLowStock: true,
     image: "images/3080.jpg",
     alt: "RTX 3080 Graphics Card"
   },
@@ -591,3 +591,393 @@ const inventory = [
     alt: "Microwave Oven"
   }
 ];
+// --------------------------------------------------
+// SHARED PRODUCT DATA API
+// Other pages should retrieve products through these
+// functions instead of maintaining separate inventories.
+// --------------------------------------------------
+
+
+// Standardise product categories and stock quantities.
+const categoryNames = {
+  "desktops": "Desktops",
+  "graphics cards": "Graphics Cards",
+  "kitchen appliances": "Kitchen Appliances",
+  "routers": "Routers",
+  "tvs": "TVs",
+  "accessories": "Accessories",
+  "cables": "Cables",
+  "laptops": "Laptops",
+  "lighting": "Lighting",
+  "personal care": "Personal Care",
+  "phones": "Phones",
+  "sound systems": "Sound Systems"
+};
+
+const INVENTORY_STORAGE_KEY = "oae_inventory_v1";
+const GIVEAWAY_STORAGE_KEY = "oae_giveaways_v1";
+const LOW_STOCK_THRESHOLD = 5;
+
+function normaliseProduct(product) {
+  const item = { ...product };
+  const categoryKey = String(item.category || "").trim().toLowerCase();
+
+  item.category = categoryNames[categoryKey] || item.category;
+
+  if (typeof item.stockQuantity === "string") {
+    const quantity = parseInt(item.stockQuantity, 10);
+    item.stockQuantity = Number.isNaN(quantity) ? null : quantity;
+  } else if (
+    item.stockQuantity === undefined ||
+    item.stockQuantity === null ||
+    !Number.isFinite(Number(item.stockQuantity))
+  ) {
+    item.stockQuantity = null;
+  } else {
+    item.stockQuantity = Number(item.stockQuantity);
+  }
+
+  item.isLowStock =
+    Number.isFinite(item.stockQuantity) &&
+    item.stockQuantity > 0 &&
+    item.stockQuantity <= LOW_STOCK_THRESHOLD;
+
+  if (Number.isFinite(item.stockQuantity)) {
+    item.stockStatus = item.stockQuantity === 0
+      ? "Out of Stock"
+      : item.isLowStock
+        ? "Low Stock"
+        : "In Stock";
+  } else {
+    item.stockStatus = item.stockStatus || "Stock Not Confirmed";
+  }
+
+  return item;
+}
+
+inventory.forEach((product, index) => {
+  inventory[index] = normaliseProduct(product);
+});
+
+function readStoredArray(key) {
+  try {
+    if (typeof localStorage === "undefined") return null;
+
+    const stored = localStorage.getItem(key);
+    if (!stored) return null;
+
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveStoredArray(key, value) {
+  try {
+    if (typeof localStorage === "undefined") return false;
+
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Restore the owner's saved inventory when running in a browser.
+const savedInventory = readStoredArray(INVENTORY_STORAGE_KEY);
+
+if (
+  savedInventory &&
+  savedInventory.length > 0 &&
+  savedInventory.every(product =>
+    product &&
+    Number.isSafeInteger(Number(product.id)) &&
+    Number(product.id) > 0 &&
+    typeof product.name === "string" &&
+    product.name.trim() !== "" &&
+    typeof product.category === "string" &&
+    Number.isFinite(Number(product.price)) &&
+    Number(product.price) > 0
+  ) &&
+  new Set(savedInventory.map(product => Number(product.id))).size === savedInventory.length
+) {
+  inventory.splice(
+    0,
+    inventory.length,
+    ...savedInventory.map(normaliseProduct)
+  );
+}
+
+function persistInventory() {
+  return saveStoredArray(INVENTORY_STORAGE_KEY, inventory);
+}
+
+// Return copies so page scripts cannot accidentally alter the source data.
+function getAllProducts() {
+  return inventory.map(product => ({ ...product }));
+}
+
+function getProductById(id) {
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId)) return null;
+
+  const product = inventory.find(item => item.id === productId);
+  return product ? { ...product } : null;
+}
+
+function getProductsByCategory(category) {
+  const requestedCategory = String(category || "").trim().toLowerCase();
+
+  return inventory
+    .filter(product =>
+      String(product.category).toLowerCase() === requestedCategory
+    )
+    .map(product => ({ ...product }));
+}
+
+function getFeaturedProducts(limit = 6) {
+  const count = Math.max(0, Math.floor(Number(limit) || 0));
+  return inventory.slice(0, count).map(product => ({ ...product }));
+}
+
+function formatPrice(price) {
+  const amount = Number(price);
+
+  if (!Number.isFinite(amount)) return "Price unavailable";
+
+  return "KSh " + amount.toLocaleString("en-KE");
+}
+
+// Update a product's confirmed physical stock quantity.
+function updateProductStock(id, quantity) {
+  const productId = Number(id);
+  const stock = Number(quantity);
+
+  if (
+    !Number.isSafeInteger(productId) ||
+    !Number.isSafeInteger(stock) ||
+    stock < 0
+  ) {
+    return { success: false, message: "Enter a valid product and whole-number stock quantity." };
+  }
+
+  const product = inventory.find(item => item.id === productId);
+
+  if (!product) {
+    return { success: false, message: "Product not found." };
+  }
+
+  const previous = {
+    stockQuantity: product.stockQuantity,
+    isLowStock: product.isLowStock,
+    stockStatus: product.stockStatus
+  };
+
+  product.stockQuantity = stock;
+  product.isLowStock = stock > 0 && stock <= LOW_STOCK_THRESHOLD;
+  product.stockStatus = stock === 0
+    ? "Out of Stock"
+    : product.isLowStock
+      ? "Low Stock"
+      : "In Stock";
+
+  if (!persistInventory()) {
+    Object.assign(product, previous);
+    return { success: false, message: "Could not save inventory in this browser." };
+  }
+
+  return { success: true, message: "Stock quantity updated.", product: { ...product } };
+}
+
+// Add a new product and automatically assign its ID.
+function addNewProduct(details) {
+  if (!details || typeof details !== "object") {
+    return { success: false, message: "Product details are required." };
+  }
+
+  const name = String(details.name || "").trim();
+  const category = String(details.category || "").trim();
+  const description = String(details.description || "").trim();
+  const price = Number(details.price);
+  const rawStock = details.stockQuantity;
+  const stock = rawStock === "" || rawStock === null || rawStock === undefined
+    ? null
+    : Number(rawStock);
+
+  if (!name || !category || !Number.isFinite(price) || price <= 0) {
+    return { success: false, message: "Enter a product name, category and valid price." };
+  }
+
+  if (
+    stock !== null &&
+    (!Number.isSafeInteger(stock) || stock < 0)
+  ) {
+    return { success: false, message: "Stock must be a whole number of zero or more, or left blank if unknown." };
+  }
+
+  const nextId = inventory.reduce(
+    (highest, product) => Math.max(highest, Number(product.id) || 0),
+    0
+  ) + 1;
+
+  const product = normaliseProduct({
+    id: nextId,
+    name,
+    category,
+    description,
+    price,
+    currency: "KSh",
+    formattedPrice: formatPrice(price),
+    stockQuantity: stock,
+    stockStatus: stock === null ? "Stock Not Confirmed" : "In Stock",
+    isLowStock: false,
+    image: String(details.image || "").trim(),
+    alt: name
+  });
+
+  inventory.push(product);
+
+  if (!persistInventory()) {
+    inventory.pop();
+    return { success: false, message: "Could not save the new product." };
+  }
+
+  return { success: true, message: "Product added successfully.", product: { ...product } };
+}
+
+// Record a giveaway and deduct it from confirmed stock.
+function recordGiveaway(productId, quantity, reason = "") {
+  const id = Number(productId);
+  const amount = Number(quantity);
+
+  if (
+    !Number.isSafeInteger(id) ||
+    !Number.isSafeInteger(amount) ||
+    amount < 1
+  ) {
+    return { success: false, message: "Select a product and enter a valid giveaway quantity." };
+  }
+
+  const product = inventory.find(item => item.id === id);
+
+  if (!product) {
+    return { success: false, message: "Product not found." };
+  }
+
+  if (!Number.isSafeInteger(product.stockQuantity)) {
+    return { success: false, message: "Confirm this product's stock quantity before recording a giveaway." };
+  }
+
+  if (amount > product.stockQuantity) {
+    return { success: false, message: "The giveaway quantity exceeds available stock." };
+  }
+
+  const history = readStoredArray(GIVEAWAY_STORAGE_KEY) || [];
+  const previousStock = product.stockQuantity;
+
+  product.stockQuantity -= amount;
+  product.isLowStock =
+    product.stockQuantity > 0 &&
+    product.stockQuantity <= LOW_STOCK_THRESHOLD;
+
+  product.stockStatus = product.stockQuantity === 0
+    ? "Out of Stock"
+    : product.isLowStock
+      ? "Low Stock"
+      : "In Stock";
+
+  const record = {
+    id: Date.now(),
+    productId: product.id,
+    productName: product.name,
+    quantity: amount,
+    reason: String(reason).trim(),
+    previousStock,
+    remainingStock: product.stockQuantity,
+    date: new Date().toISOString()
+  };
+
+  if (!persistInventory()) {
+    product.stockQuantity = previousStock;
+    product.isLowStock = previousStock > 0 && previousStock <= LOW_STOCK_THRESHOLD;
+    product.stockStatus = previousStock === 0
+      ? "Out of Stock"
+      : product.isLowStock
+        ? "Low Stock"
+        : "In Stock";
+
+    return { success: false, message: "Could not save the stock deduction." };
+  }
+
+  history.unshift(record);
+
+  if (!saveStoredArray(GIVEAWAY_STORAGE_KEY, history)) {
+    product.stockQuantity = previousStock;
+    product.isLowStock = previousStock > 0 && previousStock <= LOW_STOCK_THRESHOLD;
+    product.stockStatus = previousStock === 0
+      ? "Out of Stock"
+      : product.isLowStock
+        ? "Low Stock"
+        : "In Stock";
+
+    persistInventory();
+
+    return { success: false, message: "Could not save giveaway history. Stock deduction was reversed." };
+  }
+
+  return { success: true, message: "Giveaway recorded and stock deducted.", record };
+}
+
+function getGiveawayHistory() {
+  return readStoredArray(GIVEAWAY_STORAGE_KEY) || [];
+}
+
+function getInventoryStats() {
+  return {
+    totalProducts: inventory.length,
+    confirmedProducts: inventory.filter(p =>
+      Number.isSafeInteger(p.stockQuantity)
+    ).length,
+    unconfirmedProducts: inventory.filter(p =>
+      !Number.isSafeInteger(p.stockQuantity)
+    ).length,
+    totalUnits: inventory.reduce((sum, p) =>
+      sum + (Number.isSafeInteger(p.stockQuantity) ? p.stockQuantity : 0), 0),
+    lowStockProducts: inventory.filter(p => p.isLowStock).length,
+    outOfStockProducts: inventory.filter(p => p.stockQuantity === 0).length
+  };
+}
+
+// Browser API.
+if (typeof window !== "undefined") {
+  Object.assign(window, {
+    getAllProducts,
+    getProductById,
+    getProductsByCategory,
+    getFeaturedProducts,
+    formatPrice,
+    updateProductStock,
+    addNewProduct,
+    recordGiveaway,
+    getGiveawayHistory,
+    getInventoryStats
+  });
+}
+
+// Node API for testing.
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    getAllProducts,
+    getProductById,
+    getProductsByCategory,
+    getFeaturedProducts,
+    formatPrice,
+    updateProductStock,
+    addNewProduct,
+    recordGiveaway,
+    getGiveawayHistory,
+    getInventoryStats
+  };
+}
