@@ -29,9 +29,8 @@ function initSharedLayout() {
     headerEl.innerHTML = `
       <header class="site-header">
         <div class="header-inner">
-          <a href="index.html" class="brand-logo">
-            <span class="brand-badge">OAE</span>
-            <span>Optimum Agency Electronics</span>
+          <a href="index.html" class="brand-logo" aria-label="Optimum Agency Electronics home">
+            <img src="logo.svg" alt="Optimum Agency Electronics" class="brand-logo-image">
           </a>
           <nav aria-label="Primary Navigation">
             <ul class="nav-links">

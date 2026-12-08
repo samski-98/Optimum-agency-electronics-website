@@ -1,146 +1,169 @@
+(function () {
+    "use strict";
 
-// 1. Find the checkout form
-const checkoutForm = document.getElementById("checkoutForm");
+    const DELIVERY_FEE = 300;
 
-// 2. Listen for the customer submitting the form
-checkoutForm.addEventListener("submit", function(event) {
+    function getOrderDetails() {
+        const cart = getCart();
+        let subtotal = 0;
+        let discount = 0;
+        let itemCount = 0;
 
-    // 3. Stop the page from reloading
-    event.preventDefault();
+        cart.forEach(function (item) {
+            const product = getProductById(item.id);
+            const quantity = Number(item.quantity);
 
-    // 4. Get the customer's name
-    const fullName = checkoutForm.querySelector(
-        'input[type="text"]'
-    ).value.trim();
+            if (!product || !Number.isSafeInteger(quantity) || quantity < 1) return;
 
-    // Get the customer's email
-const email = checkoutForm.querySelector(
-    'input[type="email"]'
-).value.trim();
+            const price = Number(product.price);
+            if (!Number.isFinite(price) || price < 0) return;
 
-// Get the customer's phone number
-const phone = checkoutForm.querySelector(
-    'input[type="tel"]'
-).value.trim();
+            subtotal += price * quantity;
+            itemCount += quantity;
 
-    // 5. Get the selected delivery method
-    const delivery = checkoutForm.querySelector(
-        'input[name="delivery"]:checked'
-    );
+            const result = window.OptimumPromotions?.getBestPromotion(product, quantity);
 
-    // 6. Get the selected payment method
-    const payment = checkoutForm.querySelector(
-        'input[name="payment"]:checked'
-    );
-    // Check whether the email address is valid
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (result && Number.isFinite(result.discount)) {
+                discount += Math.min(price * quantity, Math.max(0, result.discount));
+            }
+        });
 
-if (!emailPattern.test(email)) {
-    alert("Please enter a valid email address.");
-    return;
-}
-
-// Check whether the phone number is valid
-const phonePattern = /^(?:\+254|0)(?:7|1)\d{8}$/;
-
-if (!phonePattern.test(phone)) {
-    alert("Please enter a valid Kenyan phone number.");
-    return;
-}
-
-    // 7. Check whether information is missing
-    if (!fullName || !delivery || !payment) {
-        alert("Please complete all required information.");
-        return;
+        return { subtotal, discount, itemCount };
     }
 
-    // 8. Display a confirmation message
-    alert(
-        "Thank you, " + fullName +
-        "! Your order has been received.\n" +
-        "Delivery: " + delivery.value +
-        "\nPayment: " + payment.value +
-        "\nThis is a demonstration. No real payment was made."
-    );
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("checkoutForm");
+        const emptyMessage = document.getElementById("empty-checkout-message");
+        const nameInput = document.getElementById("customerName");
+        const emailInput = document.getElementById("customerEmail");
+        const phoneInput = document.getElementById("customerPhone");
+        const message = document.getElementById("paymentMessage");
+        const submitButton = document.getElementById("confirmOrderButton");
 
-});
+        if (!form) return;
 
-// 1. Get the delivery options
-const deliveryOptions = document.querySelectorAll(
-    'input[name="delivery"]'
-);
+        function selectedValue(name) {
+            const selected = form.querySelector(
+                'input[name="' + name + '"]:checked'
+            );
+            return selected ? selected.value : "";
+        }
 
-// 2. Set the product subtotal
-let subtotal = 45000;
+        function updateSummary() {
+            const order = getOrderDetails();
+            const deliveryFee =
+                selectedValue("delivery") === "boda" ? DELIVERY_FEE : 0;
+            const discountedSubtotal = Math.max(0, order.subtotal - order.discount);
+            const total = discountedSubtotal + deliveryFee;
 
-// 3. Create the calculation function
-function calculateTotal() {
+            document.getElementById("summaryItemCount").textContent =
+                String(order.itemCount);
+            document.getElementById("subtotal").textContent =
+                formatPrice(order.subtotal);
 
-    // Find the selected delivery method
-    const selectedDelivery = document.querySelector(
-        'input[name="delivery"]:checked'
-    );
+            let discountRow = document.getElementById("promotionDiscountRow");
 
-    // Start with zero delivery fee
-    let deliveryFee = 0;
+            if (!discountRow) {
+                discountRow = document.createElement("p");
+                discountRow.id = "promotionDiscountRow";
+                document.getElementById("subtotal").parentElement.after(discountRow);
+            }
 
-    // Check if the customer selected boda boda
-    if (selectedDelivery && selectedDelivery.value === "boda") {
-        deliveryFee = 300;
-    }
+            discountRow.textContent = order.discount > 0
+                ? "Promotion discount: -" + formatPrice(order.discount)
+                : "Promotion discount: " + formatPrice(0);
 
-    // Calculate the total
-    let total = subtotal + deliveryFee;
+            document.getElementById("deliveryFee").textContent =
+                formatPrice(deliveryFee);
+            document.getElementById("totalAmount").textContent =
+                formatPrice(total);
 
-    // Display the amounts on the webpage
-    document.getElementById("subtotal").textContent =
-        "KSh " + subtotal;
+            const hasItems = order.itemCount > 0;
+            form.hidden = !hasItems;
+            emptyMessage.hidden = hasItems;
 
-    document.getElementById("deliveryFee").textContent =
-        "KSh " + deliveryFee;
+            return { ...order, deliveryFee, total, hasItems };
+        }
 
-    document.getElementById("totalAmount").textContent =
-        "KSh " + total;
-}
+        form.querySelectorAll('input[name="delivery"]').forEach(function (input) {
+            input.addEventListener("change", updateSummary);
+        });
 
-// 4. Listen for changes in delivery selection
-deliveryOptions.forEach(function(option) {
-    option.addEventListener("change", calculateTotal);
-});
+        updateSummary();
 
-// 5. Display the initial calculation
-calculateTotal();
-// Get the payment options
-const paymentOptions = document.querySelectorAll(
-    'input[name="payment"]'
-);
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            message.textContent = "";
 
-// Get the message area
-const paymentMessage = document.getElementById("paymentMessage");
+            const order = updateSummary();
 
-// Display payment instructions
-function showPaymentMessage() {
+            if (!order.hasItems) {
+                message.textContent = "Your cart is empty.";
+                return;
+            }
 
-    const selectedPayment = document.querySelector(
-        'input[name="payment"]:checked'
-    );
+            const stockIssue = getCartStockIssue();
 
-    if (!selectedPayment) {
-        paymentMessage.textContent = "";
-        return;
-    }
+            if (stockIssue) {
+                message.textContent = stockIssue;
+                return;
+            }
 
-    if (selectedPayment.value === "mpesa") {
-        paymentMessage.textContent =
-            "M-Pesa selected. This is a demonstration. No real payment will be made.";
-    } else if (selectedPayment.value === "card") {
-        paymentMessage.textContent =
-            "Card Payment selected. This is a demonstration. No real card details are required.";
-    }
-}
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
 
-// Listen for payment selection
-paymentOptions.forEach(function(option) {
-    option.addEventListener("change", showPaymentMessage);
-});
+            if (!isValidName(name)) {
+                message.textContent = "Enter a valid full name.";
+                nameInput.focus();
+                return;
+            }
 
+            if (!isValidEmail(email)) {
+                message.textContent = "Enter a valid email address.";
+                emailInput.focus();
+                return;
+            }
+
+            if (!isValidKenyanPhone(phone)) {
+                message.textContent = "Enter a valid Kenyan phone number.";
+                phoneInput.focus();
+                return;
+            }
+
+            const paymentMethod = selectedValue("paymentMethod");
+
+            if (paymentMethod !== "mpesa" && paymentMethod !== "card") {
+                message.textContent = "Select a payment method.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Processing demo order...";
+
+            try {
+                if (paymentMethod === "mpesa") {
+                    // Simulation only. No M-Pesa PIN is requested.
+                    await simulateMpesaPush(phone, order.total);
+                }
+
+                // Card checkout is also simulated; no card data is collected.
+                const reference = "OAE-" + Date.now().toString().slice(-8);
+
+                clearCart();
+                form.hidden = true;
+                emptyMessage.hidden = true;
+
+                message.textContent =
+                    "Demo order confirmed. Reference: " + reference +
+                    ". No real payment was processed.";
+            } catch (error) {
+                message.textContent =
+                    "The demo payment could not be completed. Check your details and try again.";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Confirm Demo Order";
+            }
+        });
+    });
+})();

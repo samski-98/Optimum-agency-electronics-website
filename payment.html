@@ -1,110 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Payment Page</title>
-
-    <link rel="stylesheet" href="payment.css">
+    <meta name="description" content="Complete your Optimum Agency Electronics order.">
+    <title>Checkout | Optimum Agency Electronics</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
+<body class="page-payment">
+    <div id="shared-header"></div>
 
-<body>
+    <main class="checkout-container">
+        <h1>Checkout</h1>
+        <p id="empty-checkout-message" hidden>
+            Your cart is empty. <a href="products.html">Browse our products</a>.
+        </p>
 
-    <h1>Checkout</h1>
+        <form id="checkoutForm" novalidate hidden>
+            <section>
+                <h2>Customer Information</h2>
+                <label for="customerName">Full Name</label>
+                <input id="customerName" name="customerName" type="text" autocomplete="name" required>
 
+                <label for="customerEmail">Email Address</label>
+                <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" required>
 
-<div class="checkout-container">
+                <label for="customerPhone">Kenyan Phone Number</label>
+                <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" required>
+            </section>
 
-    <h2>Customer Information</h2>
+            <section>
+                <h2>Delivery Method</h2>
+                <label><input type="radio" name="delivery" value="pickup" checked> Store pickup — Free</label>
+                <label><input type="radio" name="delivery" value="boda"> Boda delivery — KSh 300</label>
+            </section>
 
-    <form id="checkoutForm">
+            <section>
+                <h2>Payment Method</h2>
+                <label><input type="radio" name="paymentMethod" value="mpesa" checked> M-Pesa (simulation)</label>
+                <label><input type="radio" name="paymentMethod" value="card"> Card (simulation)</label>
+                <p class="payment-note">Demonstration only. No real payment is processed. Never enter real card details, a CVV, or an M-Pesa PIN.</p>
+            </section>
 
-        <label>Full Name</label>
-        <input type="text" placeholder="Enter your full name"required>
+            <section class="order-summary">
+                <h2>Order Summary</h2>
+                <p>Items: <strong id="summaryItemCount">0</strong></p>
+                <p>Subtotal: <strong id="subtotal">KSh 0</strong></p>
+                <p>Delivery Fee: <strong id="deliveryFee">KSh 0</strong></p>
+                <p>Total: <strong id="totalAmount">KSh 0</strong></p>
+            </section>
 
-        <label>Email Address</label>
-        <input type="email" placeholder="Enter your email"required>
+            <button type="submit" id="confirmOrderButton" class="confirm-btn">Confirm Demo Order</button>
+        </form>
 
-        <label>Phone Number</label>
-        <input type="tel" placeholder="Enter your phone number"required>
+        <p id="paymentMessage" role="status" aria-live="polite"></p>
+    </main>
 
-    
+    <div id="shared-footer"></div>
 
-        <h2>Delivery Method</h2>
-
-        <div class="delivery-option">
-
-            <label>
-                <input type="radio" name="delivery" value="pickup">
-                Pickup
-            </label>
-
-            <label>
-                <input type="radio" name="delivery" value="boda">
-                Boda Boda Delivery
-            </label>
-
-        </div>
-
-<h2>Payment Method</h2>
-
-<div class="payment-option">
-
-    <label>
-        <input type="radio" name="payment" value="mpesa">
-        M-Pesa
-    </label>
-
-    <label>
-        <input type="radio" name="payment" value="card">
-        Card Payment
-    </label>
-    
-    <div id="paymentMessage"></div>
-
-</div>
-
-<h2>Order Summary</h2>
-
-<div class="order-summary">
-    
-
-<div class="summary-item">
-    <span>Subtotal</span>
-    <span id="subtotal">45000</span>
-</div>
-
-<div class="summary-item">
-    <span>Delivery Fee</span>
-    <span id="deliveryFee">0</span>
-</div>
-
-<hr>
-
-<div class="summary-total">
-    <strong>Total Amount</strong>
-    <strong id="totalAmount">45000</strong>
-</div>
-
-    
-
-</div>
-
-
-
-</div>
-
-<button type="submit" class="confirm-btn">
-    Confirm Order
-</button>
-
-</form>
-
-
-<script src="payment.js"></script>
-
+    <script src="js/products.js"></script>
+    <script src="js/promotions.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validate.js"></script>
+    <script src="js/payment.js"></script>
 </body>
 </html>

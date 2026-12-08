@@ -1,0 +1,665 @@
+/* =========================================================
+   OPTIMUM AGENCY ELECTRONICS — SHARED DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  --brand-navy: #07172f;
+  --brand-blue: #1268e8;
+  --brand-blue-light: #38a4ff;
+  --brand-ink: #14233d;
+  --brand-muted: #64748b;
+  --brand-page: #eef3fb;
+  --brand-surface: #ffffff;
+  --brand-border: #dce5f2;
+  --brand-radius: 18px;
+  --brand-shadow: 0 12px 32px rgba(22, 48, 88, .08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--brand-page);
+}
+
+body {
+  color: var(--brand-ink);
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(66, 153, 255, .10), transparent 32rem),
+    radial-gradient(ellipse at 92% 36%, rgba(91, 153, 255, .08), transparent 30rem),
+    var(--brand-page);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+main {
+  min-height: 55vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, .btn, input[type="submit"] {
+  transition: background .2s ease, border-color .2s ease,
+              box-shadow .2s ease, transform .2s ease;
+}
+
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(18, 104, 232, .35);
+  outline-offset: 3px;
+}
+
+/* Shared navigation */
+.site-header {
+  background: rgba(7, 23, 47, .97);
+  box-shadow: 0 8px 28px rgba(4, 18, 40, .15);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.header-inner {
+  max-width: 1320px;
+  min-height: 84px;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+}
+
+.brand-logo-image {
+  display: block;
+  width: 240px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.nav-links {
+  list-style: none !important;
+}
+
+.nav-links li {
+  list-style: none !important;
+}
+
+.nav-links a {
+  color: #d8e5f8;
+  border-radius: 999px;
+  padding: 11px 16px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+  background: linear-gradient(120deg, #1268e8, #258dff);
+  box-shadow: 0 5px 18px rgba(18,104,232,.24);
+}
+
+/* Shared footer */
+.site-footer {
+  margin-top: 76px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(25, 104, 220, .18), transparent 34rem),
+    #07172f;
+  color: #d7e3f5;
+}
+
+.footer-inner {
+  max-width: 1240px;
+}
+
+.footer-inner h4 {
+  letter-spacing: -.015em;
+}
+
+.footer-bottom {
+  color: #91a6c2;
+}
+
+/* Common content surfaces */
+.editorial-card,
+.dashboard-panel,
+.stat-card,
+.login-card,
+.cart-summary,
+.order-summary,
+.product-details,
+.catalogue-checkout,
+.catalogue-controls,
+.inventory,
+.cart-item,
+.product-card,
+.product-card__body,
+.payment-card {
+  border-radius: var(--brand-radius);
+}
+
+.editorial-card,
+.dashboard-panel,
+.stat-card,
+.login-card,
+.cart-summary,
+.order-summary,
+.product-details,
+.catalogue-checkout,
+.catalogue-controls {
+  box-shadow: var(--brand-shadow);
+}
+
+/* Forms */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: 10px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(18,104,232,.12);
+}
+
+/* Homepage */
+.home {
+  background: transparent;
+}
+
+.home .section {
+  position: relative;
+}
+
+.home .section--featured {
+  background: transparent;
+}
+
+/* Catalogue, product, cart and checkout */
+body:not(.dashboard-page) .banner,
+body:not(.dashboard-page) .product-details,
+body:not(.dashboard-page) .cart-summary,
+body:not(.dashboard-page) .order-summary {
+  border-radius: var(--brand-radius);
+}
+
+.page-cart main,
+.page-payment main,
+.page-product main,
+.magazine-main {
+  color: var(--brand-ink);
+}
+
+/* About page */
+.page-about {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(50, 133, 255, .12), transparent 30rem),
+    var(--brand-page);
+}
+
+.page-about .editorial-card {
+  background: #fff;
+  border: 1px solid var(--brand-border);
+}
+
+/* Dashboard: retain its separate administration header,
+   but bring its palette into the same brand family. */
+.dashboard-page {
+  color: #e7effb;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(35, 112, 230, .15), transparent 32rem),
+    #0b1628;
+}
+
+.dashboard-header {
+  background: #07172f;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.dashboard-panel,
+.stat-card,
+.login-card {
+  border: 1px solid rgba(148, 174, 211, .16);
+}
+
+.dashboard-footer {
+  background: #07172f;
+  color: #aebfd7;
+}
+
+/* Responsive shared branding */
+@media (max-width: 760px) {
+  .brand-logo-image {
+    width: 205px;
+    height: 62px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .footer-inner {
+    gap: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* HOMEPAGE VISUAL REFINEMENT */
+.home {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgba(42, 132, 255, .12), transparent 34rem),
+    radial-gradient(ellipse at 92% 40%, rgba(42, 132, 255, .08), transparent 32rem),
+    #edf3fb !important;
+  color: #14233d;
+}
+
+.home .hero {
+  width: min(calc(100% - 48px), 1400px);
+  margin: 38px auto 68px;
+  padding: 48px clamp(24px, 4vw, 64px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(38, 117, 230, .25), transparent 35rem),
+    linear-gradient(125deg, #07172f 0%, #10294b 60%, #0b1d38 100%);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(12, 35, 70, .16);
+}
+
+.home .hero__inner {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.home .hero__copy {
+  color: #f8fafc;
+}
+
+.home .hero h1 {
+  color: #ffffff;
+}
+
+.home .hero__text {
+  color: #c3d2e7;
+}
+
+.home .hero__eyebrow {
+  color: #83bdff;
+}
+
+.home .hero__visual {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #142e53, #091a33);
+  overflow: hidden;
+}
+
+.home .section {
+  width: min(calc(100% - 48px), 1240px);
+  margin-inline: auto;
+}
+
+.home .section--featured {
+  padding: 32px;
+  border: 1px solid #e0e8f3;
+  border-radius: 26px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 14px 38px rgba(22,48,88,.06);
+}
+
+.home .trust {
+  width: min(calc(100% - 48px), 1240px);
+  margin: 42px auto;
+  border: 1px solid #e0e8f3;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(22,48,88,.06);
+}
+
+@media (max-width: 899px) {
+  .home .hero {
+    width: calc(100% - 28px);
+    margin: 20px auto 42px;
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+
+  .home .section,
+  .home .trust {
+    width: calc(100% - 28px);
+  }
+
+  .home .section--featured {
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   OAE — SHARED DEPTH AND TEXTURE REFINEMENTS
+   Applies across all storefront pages and the dashboard.
+   ========================================================= */
+
+/* Subtle geometric texture and ambient lighting */
+body:not(.dashboard-page) {
+  background-color: #edf3fb !important;
+  background-image:
+    radial-gradient(ellipse at 8% 5%, rgba(40, 130, 255, .11), transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, rgba(76, 153, 255, .08), transparent 32rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 39px,
+      rgba(38, 93, 160, .018) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 39px,
+      rgba(38, 93, 160, .018) 40px
+    ) !important;
+}
+
+/* Dashboard keeps its dark identity */
+.dashboard-page {
+  background-color: #0b1628 !important;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(35, 112, 230, .19), transparent 34rem),
+    radial-gradient(ellipse at 92% 45%, rgba(30, 90, 180, .10), transparent 32rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 43px,
+      rgba(120, 160, 220, .025) 44px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 43px,
+      rgba(120, 160, 220, .025) 44px
+    ) !important;
+}
+
+/* Hero: subtle grid, soft blue light and stronger depth */
+.home .hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #091b35;
+  background-image:
+    radial-gradient(ellipse at 82% 18%, rgba(38, 132, 255, .25), transparent 27rem),
+    radial-gradient(ellipse at 15% 95%, rgba(18, 104, 232, .14), transparent 26rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgba(255, 255, 255, .025) 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 47px,
+      rgba(255, 255, 255, .025) 48px
+    ),
+    linear-gradient(125deg, #07172f 0%, #10294b 60%, #0b1d38 100%);
+  box-shadow:
+    0 28px 70px rgba(12, 35, 70, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.home .hero__visual {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* Consistent depth for existing content surfaces */
+.editorial-card,
+.dashboard-panel,
+.stat-card,
+.login-card,
+.cart-summary,
+.order-summary,
+.product-details,
+.catalogue-checkout,
+.catalogue-controls,
+.inventory,
+.product-card,
+.tile,
+.home .section--featured,
+.home .trust {
+  border-color: rgba(133, 158, 194, .22);
+  box-shadow:
+    0 12px 32px rgba(22, 48, 88, .055),
+    0 2px 6px rgba(22, 48, 88, .025);
+}
+
+/* Make product and category cards feel more tactile */
+.product-card,
+.tile,
+.home .card {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.product-card:hover,
+.tile:hover,
+.home .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(22, 48, 88, .11);
+  border-color: rgba(18, 104, 232, .24);
+}
+
+/* Better separation between homepage sections */
+.home .section {
+  margin-bottom: 58px;
+}
+
+.home .trust {
+  padding: 24px;
+}
+
+/* Soft blue accent for links and interactive details */
+.home a:not(.btn):focus-visible,
+.site-footer a:focus-visible {
+  outline-color: #55aaff;
+}
+
+/* More restrained shadows on smaller screens */
+@media (max-width: 760px) {
+  .home .hero {
+    box-shadow: 0 16px 38px rgba(12, 35, 70, .15);
+  }
+
+  .home .section {
+    margin-bottom: 38px;
+  }
+
+  .home .trust {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .tile,
+  .home .card {
+    transition: none;
+  }
+
+  .product-card:hover,
+  .tile:hover,
+  .home .card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   OAE — SHARED DEPTH AND TEXTURE REFINEMENTS
+   Applies across all storefront pages and the dashboard.
+   ========================================================= */
+
+/* Subtle geometric texture and ambient lighting */
+body:not(.dashboard-page) {
+  background-color: #edf3fb !important;
+  background-image:
+    radial-gradient(ellipse at 8% 5%, rgba(40, 130, 255, .11), transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, rgba(76, 153, 255, .08), transparent 32rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 39px,
+      rgba(38, 93, 160, .018) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 39px,
+      rgba(38, 93, 160, .018) 40px
+    ) !important;
+}
+
+/* Dashboard keeps its dark identity */
+.dashboard-page {
+  background-color: #0b1628 !important;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(35, 112, 230, .19), transparent 34rem),
+    radial-gradient(ellipse at 92% 45%, rgba(30, 90, 180, .10), transparent 32rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 43px,
+      rgba(120, 160, 220, .025) 44px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 43px,
+      rgba(120, 160, 220, .025) 44px
+    ) !important;
+}
+
+/* Hero: subtle grid, soft blue light and stronger depth */
+.home .hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #091b35;
+  background-image:
+    radial-gradient(ellipse at 82% 18%, rgba(38, 132, 255, .25), transparent 27rem),
+    radial-gradient(ellipse at 15% 95%, rgba(18, 104, 232, .14), transparent 26rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgba(255, 255, 255, .025) 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 47px,
+      rgba(255, 255, 255, .025) 48px
+    ),
+    linear-gradient(125deg, #07172f 0%, #10294b 60%, #0b1d38 100%);
+  box-shadow:
+    0 28px 70px rgba(12, 35, 70, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.home .hero__visual {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* Consistent depth for existing content surfaces */
+.editorial-card,
+.dashboard-panel,
+.stat-card,
+.login-card,
+.cart-summary,
+.order-summary,
+.product-details,
+.catalogue-checkout,
+.catalogue-controls,
+.inventory,
+.product-card,
+.tile,
+.home .section--featured,
+.home .trust {
+  border-color: rgba(133, 158, 194, .22);
+  box-shadow:
+    0 12px 32px rgba(22, 48, 88, .055),
+    0 2px 6px rgba(22, 48, 88, .025);
+}
+
+/* Make product and category cards feel more tactile */
+.product-card,
+.tile,
+.home .card {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.product-card:hover,
+.tile:hover,
+.home .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(22, 48, 88, .11);
+  border-color: rgba(18, 104, 232, .24);
+}
+
+/* Better separation between homepage sections */
+.home .section {
+  margin-bottom: 58px;
+}
+
+.home .trust {
+  padding: 24px;
+}
+
+/* Soft blue accent for links and interactive details */
+.home a:not(.btn):focus-visible,
+.site-footer a:focus-visible {
+  outline-color: #55aaff;
+}
+
+/* More restrained shadows on smaller screens */
+@media (max-width: 760px) {
+  .home .hero {
+    box-shadow: 0 16px 38px rgba(12, 35, 70, .15);
+  }
+
+  .home .section {
+    margin-bottom: 38px;
+  }
+
+  .home .trust {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .tile,
+  .home .card {
+    transition: none;
+  }
+
+  .product-card:hover,
+  .tile:hover,
+  .home .card:hover {
+    transform: none;
+  }
+}

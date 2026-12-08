@@ -99,34 +99,3 @@
 
   render();
 })();
-const slides = document.querySelectorAll('.hero__slide');
-const dotsContainer = document.getElementById('heroDots');
-const prevBtn = document.querySelector('.hero__arrow--prev');
-const nextBtn = document.querySelector('.hero__arrow--next');
-
-if (slides.length && dotsContainer) {
-  let current = 0;
-
-  slides.forEach((_, index) => {
-    const dot = document.createElement('button');
-    dot.className = 'hero__dot' + (index === 0 ? ' is-active' : '');
-    dot.setAttribute('aria-label', `Slide ${index + 1}`);
-    dot.addEventListener('click', () => goToSlide(index));
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = dotsContainer.querySelectorAll('.hero__dot');
-
-  function goToSlide(index) {
-    slides[current].classList.remove('is-active');
-    dots[current].classList.remove('is-active');
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    dots[current].classList.add('is-active');
-  }
-
-  prevBtn?.addEventListener('click', () => goToSlide(current - 1));
-  nextBtn?.addEventListener('click', () => goToSlide(current + 1));
-
-  setInterval(() => goToSlide(current + 1), 3500);
-}
