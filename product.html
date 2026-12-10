@@ -142,14 +142,53 @@ document.addEventListener("DOMContentLoaded", function () {
         placeholder.hidden = false;
     }
 
-    const specs = product.specifications || product.specs || {};
+    const specs = {
+        ...(product.specifications || product.specs || {})
+    };
+
+    const excludedFields = new Set([
+        "id", "name", "category", "description", "price",
+        "currency", "formattedPrice", "stockStatus",
+        "stockQuantity", "isLowStock", "image", "alt",
+        "specifications", "specs"
+    ]);
+
+    Object.entries(product).forEach(([key, value]) => {
+        if (
+            !excludedFields.has(key) &&
+            value !== undefined &&
+            value !== null &&
+            String(value).trim() !== ""
+        ) {
+            specs[key] = value;
+        }
+    });
+
     const list = document.getElementById("specifications-list");
 
     Object.entries(specs).forEach(([key, value]) => {
+        if (value === undefined || value === null || String(value).trim() === "") {
+            return;
+        }
+
+        const normalizedKey = key === "bandwith"
+            ? "bandwidth"
+            : key === "connectivty"
+                ? "connectivity"
+                : key;
+
+        const label = normalizedKey
+            .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+            .replace(/(^|[\s_-])\w/g, character => character.toUpperCase());
+
         const term = document.createElement("dt");
         const description = document.createElement("dd");
-        term.textContent = key;
-        description.textContent = String(value);
+
+        term.textContent = label;
+        description.textContent = Array.isArray(value)
+            ? value.join(", ")
+            : String(value);
+
         list.append(term, description);
     });
 

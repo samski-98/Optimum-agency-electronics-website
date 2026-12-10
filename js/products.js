@@ -4,10 +4,16 @@ const inventory = [
     name: "Legion Laptop",
     category: "laptops",
     description: "Core i9 ultra, 8GB RAM, 512GB SSD",
+    memory:"32 GB RAM",
+    storage:" 1 TB NVMe",
+    processor:"Intel core i9 ultra",
+    coolingSystem:"Lian Li fans",
+    graphicsCard:"Nvidia Geforce 5060 TI",
     price: 165000,
     currency: "KSh",
     formattedPrice: "KSh 165,000",
     stockStatus: "In Stock",
+    stockQuantity:"10 units",
     isLowStock: false,
     image: "images/legion.png",
     alt: "Legion Laptop"
@@ -17,10 +23,16 @@ const inventory = [
     name: "Samsung s26",
     category: "phones",
     description: "128GB Storage, 8GB RAM",
+    memory:"16 GB RAM",
+    storage:"1 TB",
+    processor:"Snapdragon gen8 ",
+    resistanceRating:"IP 68",
+    color:"midnight black, navy, grey",
     price: 125000,
     currency: "KSh",
     formattedPrice: "KSh 125,000",
     stockStatus: "In Stock",
+    stockQuantity:"7 units",
     isLowStock: false,
     image: "images/s26.jpg",
     alt: "Samsung s26 Smartphone"
@@ -30,10 +42,13 @@ const inventory = [
     name: "Headphones",
     category: "accessories",
     description: "Wireless Bluetooth Headphones",
+    connectivity:"bluetooth",
+    colors:"blue, black, pink, grey, navy",
     price: 3500,
     currency: "KSh",
     formattedPrice: "KSh 3,500",
     stockStatus: "In Stock",
+    stockQuantity:"6 units",
     isLowStock: false,
     image: "images/headset.jpg",
     alt: "Headphones"
@@ -43,10 +58,14 @@ const inventory = [
     name: "headphones",
     category: "accessories",
     description: "Wireless Bluetooth Headphones",
+    connectivity:"aux jack",
+    color:"black,grey,white",
+    accessories:"microphone",
     price: 2000,
     currency: "KSh",
     formattedPrice: "KSh 2,000",
     stockStatus: "Low Stock",
+    stockQuantity:"2 units",
     isLowStock: true,
     image: "images/logitech.jpg",
     alt: "Headphones"
@@ -56,10 +75,16 @@ const inventory = [
     name: "redmagic 12 pro",
     category: "phones",
     description: "High-performance smartphone",
+    memory:"12 GB RAM",
+    storage:"1 TB",
+    processor:"Snapdragon gen 7 elite",
+    resistanceRating:"IP 68",
+    coolingSystem:"liquid cooling",
     price: 150000,
     currency: "KSh",
     formattedPrice: "KSh 150,000",
     stockStatus: "In Stock",
+    stockQuantity:"10 units",
     isLowStock: false,
     image: "images/12 p.jpg",
     alt: "redmagic 12 pro"
@@ -69,10 +94,12 @@ const inventory = [
     name: "RTX 5080 Graphics Card",
     category: "graphics cards",
     description: "High-performance graphics card",
+    memory:"12 GB VRAM",
     price: 270000,
     currency: "KSh",
     formattedPrice: "KSh 270,000",
     stockStatus: "In Stock",
+    stockQuantity:"5 units",
     isLowStock: false,
     image: "images/5080.jpg",
     alt: "RTX 5080 Graphics Card"
@@ -82,10 +109,12 @@ const inventory = [
     name: "Laptop Adapter",
     category: "accessories",
     description: "High-quality laptop adapter",
+    length:"2 metres",
     price: 1000,
     currency: "KSh",
     formattedPrice: "KSh 1,000",
     stockStatus: "Low Stock",
+    stockQuantity:"3 units",
     isLowStock: true,
     image: "images/adapter.jpg",
     alt: "Laptop Adapter"
@@ -95,10 +124,12 @@ const inventory = [
     name: "AUX Cable",
     category: "cables",
     description: "High-quality AUX cable",
+    length:"1 metre",
     price: 150,
     currency: "KSh",
     formattedPrice: "KSh 150",
     stockStatus: "In Stock",
+    stockQuantity:"120 units",
     isLowStock: false,
     image: "images/AUX_image.jpg",
     alt: "AUX Cable"
@@ -108,10 +139,12 @@ const inventory = [
     name: "AV Cable",
     category: "cables",
     description: "High-quality AV cable",
+    length:"1 metre",
     price: 200,
     currency: "KSh",
     formattedPrice: "KSh 200",
     stockStatus: "In Stock",
+    stockQuantity:"50 units",
     isLowStock: false,
     image: "images/AV.jpg",
     alt: "AV Cable"
@@ -125,6 +158,7 @@ const inventory = [
     currency: "KSh",
     formattedPrice: "KSh 100,000",
     stockStatus: "In Stock",
+    stockQuantity:"7 units",
     isLowStock: false,
     image: "images/beko.jpg",
     alt: "Beko Kitchen Appliance"
@@ -134,10 +168,12 @@ const inventory = [
     name: "charging brick 45w",
     category: "accessories",
     description: "High-quality charging brick",
+    rated:"45W",
     price: 2000,
     currency: "KSh",
     formattedPrice: "KSh 2,000",
     stockStatus: "In Stock",
+    stockQuantity:"12 units",
     isLowStock: false,
     image: "images/brick 45.jpg",
     alt: "charging brick 45w"
@@ -147,10 +183,12 @@ const inventory = [
     name: "charging brick 140w",
     category: "accessories",
     description: "High-quality charging brick",
+    rated:"140W",
     price: 4000,
     currency: "KSh",
     formattedPrice: "KSh 4,000",
     stockStatus: "In Stock",
+    stockQuantity:"30 units",
     isLowStock: false,
     image: "images/brick 140.jpg",
     alt: "charging brick 140w"
@@ -160,10 +198,13 @@ const inventory = [
     name: "JBL Bar",
     category: "sound systems",
     description: "High-quality JBL bar",
+    rated:"600W",
+    connectivity:"bluetooth supported",
     price: 30000,
     currency: "KSh",
     formattedPrice: "KSh 30,000",
     stockStatus: "In Stock",
+    stockQuantity:"5 units",
     isLowStock: false,
     image: "images/JBL bar.jpg",
     alt: "JBL Bar"
@@ -173,10 +214,14 @@ const inventory = [
     name: "LED Long Bulb",
     category: "lighting",
     description: "High-quality LED long bulb",
+    length:"2ft, 5 ft",
+    color:"white",
+    rating:"10W",
     price: 700,
     currency: "KSh",
     formattedPrice: "KSh 700",
     stockStatus: "In Stock",
+    stockQuantity:"5 units",
     isLowStock: false,
     image: "images/long.jpg",
     alt: "LED long bulb"
@@ -185,11 +230,15 @@ const inventory = [
     id: 15,
     name: "Car Modulator",
     category: "accessories",
-    description: "High-quality car modulator",
+    description: "High-quality car modulator and charger",
+    connectivity:"bluetooth",
+    chargeRate:"20W",
+    multimedia:"SD Card, USB Drive",
     price: 1500,
     currency: "KSh",
     formattedPrice: "KSh 1,500",
     stockStatus: "In Stock",
+    stockQuantity:"13 units",
     isLowStock: false,
     image: "images/modulator.jpg",
     alt: "Car Modulator"
@@ -199,10 +248,15 @@ const inventory = [
     name: "Oraimo Space Buds Neo",
     category: "accessories",
     description: "High-quality wireless earbuds",
+    connectivity:"bluetooth",
+    bandwith:"2.4GHz",
+    accessories:"charging pod",
+    color:"black",
     price: 5000,
     currency: "KSh",
     formattedPrice: "KSh 5,000",
     stockStatus: "In Stock",
+    stockQuantity:"20 units",
     isLowStock: false,
     image: "images/osn.webp",
     alt: "oraimo space buds neo"
@@ -212,10 +266,14 @@ const inventory = [
     name: "Phillips Smoother",
     category: "personal care",
     description: "High-performance hair smoother",
+    power:"AC/DC",
+    batteryType:"rechargable",
+    color:"maroon",
     price: 3000,
     currency: "KSh",
     formattedPrice: "KSh 3,000",
     stockStatus: "In Stock",
+    stockQuantity:"12 units",
     isLowStock: false,
     image: "images/phillips.jpg",
     alt: "Phillips Smoother"
@@ -225,10 +283,13 @@ const inventory = [
     name: "Razer Router",
     category: "Routers",
     description: "High-performance router",
+    bandwith:"5.0GHz",
+    color:"black",
     price: 12000,
     currency: "KSh",
     formattedPrice: "KSh 12,000",
     stockStatus: "In Stock",
+    stockQuantity:"21 units",
     isLowStock: false,
     image: "images/razer.jpg",
     alt: "Razer router"
@@ -238,10 +299,12 @@ const inventory = [
     name: "RJ45 Cable",
     category: "cables",
     description: "High-quality network cable 5 M long",
+    length:"5 metres",
     price: 750,
     currency: "KSh",
     formattedPrice: "KSh 750",
     stockStatus: "In Stock",
+    stockQuantity:"70 units",
     isLowStock: false,
     image: "images/RJ45.jpg",
     alt: "RJ45 Cable"
@@ -250,11 +313,18 @@ const inventory = [
     id: 20,
     name: "Gaming pc",
     category: "Desktops",
-    description: "AMD Ryzen 9, 64GB RAM, 1TB SSD, NVIDIA RTX 5080",
+    description: "high perfomance custom built computer for gaming and heavy tasks with RGB and liguid cooling",
+    memory:"64 GB DDR5",
+    storage:"2 TB NVMe",
+    processor:"AMD Ryzen 9 radeon vega ",
+    psu:"800W",
+    coolingSystem:"Corsair AIO Liquid cooling",
+    colors:"all white",
     price: 987999,
     currency: "KSh",
     formattedPrice: "KSh 987,999",
     stockStatus: "In Stock",
+    stockQuantity:"5 units",
     isLowStock: false,
     image: "images/ROG.webp",
     alt: "Gaming pc"
@@ -264,6 +334,9 @@ const inventory = [
     name: "Rope Light",
     category: "lighting",
     description: "multi-color LED rope light for decoration 5 m long",
+    length:"5 metres",
+    colorFormat:"multicolor",
+    power:"DC",
     price: 2000,
     currency: "KSh",
     formattedPrice: "KSh 2,000",
@@ -277,10 +350,14 @@ const inventory = [
     name: "Safaricom 5G Router",
     category: "Routers",
     description: "High-quality 5G router for fast internet connectivity",
+    power:"AC/DC",
+    accessories:"battery",
+    bandwith:"5.0GHZ",
     price: 2000,
     currency: "KSh",
     formattedPrice: "KSh 2,000",
     stockStatus: "In Stock",
+    stockQuantity:"8 units",
     isLowStock: false,
     image: "images/saf.jpg",
     alt: "safaricom 5g router"
@@ -290,10 +367,14 @@ const inventory = [
     name: "Sonny Neckband",
     category: "accessories",
     description: "High-quality wireless neckband for immersive audio experience",
+    connectivity:"Bluetooth enabled",
+    bandwith:"2.4GHz",
+    colors:"grey, black ,white",
     price: 5000,
     currency: "KSh",
     formattedPrice: "KSh 5,000",
     stockStatus: "In Stock",
+    stockQuantity:"14 units",
     isLowStock: false,
     image: "images/sonny.jpg",
     alt: "Sonny neckband"
@@ -303,10 +384,14 @@ const inventory = [
     name: "Strip Light",
     category: "lighting",
     description: "High-definition strip light for versatile illumination 5 m long",
+    length:"5 metres",
+    colorFormat:"single color",
+    power:"DC",
     price: 450,
     currency: "KSh",
     formattedPrice: "KSh 450",
     stockStatus: "In Stock",
+    stockQuantity:"30 units",
     isLowStock: false,
     image: "images/strip.jpg",
     alt: "strip light"
@@ -317,9 +402,14 @@ const inventory = [
     category: "TVs",
     description: "65-inch 4K UHD Smart TV with HDR support",
     price: 70000,
+    size:"65 inches",
+    resolution:"4K supported",
+    connectivity:"Bluetooth supported",
+    network:"wifi enabled",
     currency: "KSh",
     formattedPrice: "KSh 70,000",
     stockStatus: "In Stock",
+    stockQuantity:"6 units",
     isLowStock: false,
     image: "images/TCL 65`.webp",
     alt: "TCL Smart TV"
@@ -329,9 +419,9 @@ const inventory = [
     name: "Tenda Router",
     category: "Routers",
     description: "High-performance router for reliable Wi-Fi connectivity",
-    bandwidth: "2.4GHz",
-    ports: 6,
+    bandwith: "2.4GHz",
     powerSource: "DC",
+    color:"white",
     price: 1600,
     currency: "KSh",
     formattedPrice: "KSh 1,600",
@@ -346,7 +436,7 @@ const inventory = [
     name: "Trimmer",
     category: "personal care",
     description: "High-quality trimmer for precise grooming",
-    power: "battery",
+    power: "AC/DC",
     batteryType: "rechargable",
     price: 2000,
     currency: "KSh",
@@ -396,7 +486,7 @@ const inventory = [
     description: "High-quality sound system for immersive audio experience",
     rated: "580W",
     channels: "5.1 channel",
-    connectivity: "Bluetooth",
+    connectivty: "Bluetooth",
     price: 50000,
     currency: "KSh",
     formattedPrice: "KSh 50,000",
@@ -414,6 +504,7 @@ const inventory = [
     memory: "12GB RAM",
     storage: "256GB",
     resistanceRating: "IP 68",
+    color:"brown, black, grey, blue",
     price: 25000,
     currency: "KSh",
     formattedPrice: "KSh 25,000",
@@ -434,7 +525,7 @@ const inventory = [
     formattedPrice: "KSh 62,000",
     stockStatus: "Low Stock",
     stockQuantity: "2 units",
-    isLowStock: true,
+    isLowStock: "true",
     image: "images/3080.jpg",
     alt: "RTX 3080 Graphics Card"
   },
@@ -460,8 +551,8 @@ const inventory = [
     category: "Desktops",
     description: "complete desktop computer for productivity and entertainment",
     monitor: "18 inch display",
-    memory: "8GB RAM",
-    storage: "256GB",
+    memory: "8GB RAM DDR4",
+    storage: "256GB HDD",
     processor: "core i57700X",
     price: 72000,
     currency: "KSh",
@@ -478,8 +569,8 @@ const inventory = [
     category: "Desktops",
     description: "complete set of high powered desktop for heavy computing tasks",
     monitor: "24 inch curved display",
-    memory: "16GB RAM",
-    storage: "512GB",
+    memory: "16GB RAM DDR4",
+    storage: "512GB NVMe",
     processor: "AMD Ryzen 5 ",
     price: 82000,
     currency: "KSh",
@@ -497,10 +588,11 @@ const inventory = [
     description: "High-quality laptop for productivity and entertainment",
     display: "1440p",
     refreshRate: "60Hz",
-    memory: "8GB RAM",
-    storage: "256GB",
+    memory: "8GB RAM DDR4",
+    storage: "256GB NVMe",
     processor: "core i79700U",
     displayCapability: "touch enabled",
+    color:"black, silver",
     price: 92000,
     currency: "KSh",
     formattedPrice: "KSh 92,000",
@@ -517,9 +609,10 @@ const inventory = [
     description: "High-quality laptop for productivity and video editing and coding",
     display: "2K",
     refreshRate: "120Hz",
-    memory: "16GB RAM",
-    storage: "512GB",
+    memory: "16GB RAM DDR4",
+    storage: "512GB NVMe",
     processor: "M5 chip",
+    color:"green, cyan, black, burgundy",
     price: 102000,
     currency: "KSh",
     formattedPrice: "KSh 102,000",
@@ -552,6 +645,7 @@ const inventory = [
     description: "High-resolutiom smart TV",
     size: "43 inches",
     resolution: "1440p UHD",
+    connectivity:"bluetooth supported",
     price: 18000,
     currency: "KSh",
     formattedPrice: "KSh 18,000",
@@ -566,6 +660,7 @@ const inventory = [
     name: "Ninja Blender",
     category: "Kitchen Appliances",
     description: "High-quality blender with 3 different grinders for smoothies ,purees and nuts ",
+    color:"black, white, silver",
     price: 12000,
     currency: "KSh",
     formattedPrice: "KSh 12,000",
@@ -581,6 +676,8 @@ const inventory = [
     category: "Kitchen Appliances",
     capacity: "20l",
     description: "High-quality microwave oven for quick heating and grilling",
+    rated:"110W",
+    controls:"digital",
     price: 15000,
     currency: "KSh",
     formattedPrice: "KSh 15,000",
@@ -620,6 +717,16 @@ const LOW_STOCK_THRESHOLD = 5;
 
 function normaliseProduct(product) {
   const item = { ...product };
+
+  if (item.bandwith !== undefined && item.bandwidth === undefined) {
+    item.bandwidth = item.bandwith;
+  }
+  delete item.bandwith;
+
+  if (item.connectivty !== undefined && item.connectivity === undefined) {
+    item.connectivity = item.connectivty;
+  }
+  delete item.connectivty;
   const categoryKey = String(item.category || "").trim().toLowerCase();
 
   item.category = categoryNames[categoryKey] || item.category;
@@ -684,7 +791,8 @@ function saveStoredArray(key, value) {
   }
 }
 
-// Restore the owner's saved inventory when running in a browser.
+// Merge saved stock with the owner's latest product catalogue.
+// Confirmed browser stock takes priority; owner product details remain authoritative.
 const savedInventory = readStoredArray(INVENTORY_STORAGE_KEY);
 
 if (
@@ -702,10 +810,60 @@ if (
   ) &&
   new Set(savedInventory.map(product => Number(product.id))).size === savedInventory.length
 ) {
+  const savedById = new Map(
+    savedInventory.map(product => [Number(product.id), product])
+  );
+
+  const ownerIds = new Set(
+    inventory.map(product => Number(product.id))
+  );
+
+  const mergedProducts = inventory.map(ownerProduct => {
+    const savedProduct = savedById.get(Number(ownerProduct.id));
+    let confirmedStock = null;
+
+    if (
+      savedProduct &&
+      savedProduct.stockQuantity !== undefined &&
+      savedProduct.stockQuantity !== null &&
+      savedProduct.stockQuantity !== ""
+    ) {
+      const rawStock = savedProduct.stockQuantity;
+      const validStockText =
+        typeof rawStock !== "string" ||
+        /^\s*\d+\s*(?:units?)?\s*$/i.test(rawStock);
+
+      const numericStock = typeof rawStock === "string"
+        ? Number.parseInt(rawStock, 10)
+        : Number(rawStock);
+
+      if (
+        validStockText &&
+        Number.isSafeInteger(numericStock) &&
+        numericStock >= 0
+      ) {
+        confirmedStock = numericStock;
+      }
+    }
+
+    return normaliseProduct({
+      ...ownerProduct,
+      ...(confirmedStock !== null
+        ? { stockQuantity: confirmedStock }
+        : {})
+    });
+  });
+
+  // Keep products created through the dashboard that aren't in the owner's catalogue.
+  const customProducts = savedInventory
+    .filter(product => !ownerIds.has(Number(product.id)))
+    .map(normaliseProduct);
+
   inventory.splice(
     0,
     inventory.length,
-    ...savedInventory.map(normaliseProduct)
+    ...mergedProducts,
+    ...customProducts
   );
 }
 
