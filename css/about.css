@@ -181,7 +181,7 @@
   border-left: 4px solid var(--about-blue);
   border-radius: 0 10px 10px 0;
   background: rgba(36, 99, 235, 0.1);
-  color: #dce8ff;
+  color: #111111;
   font-size: 16px;
   font-weight: 650;
   line-height: 1.8;
@@ -289,7 +289,7 @@
 }
 
 .visit-label {
-  color: var(--about-blue-light);
+  color: #1e3a8a;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -297,7 +297,7 @@
 }
 
 .visit-value {
-  color: #dce3ef;
+  color: #111111;
   font-size: 13px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -433,7 +433,7 @@
 }
 
 .form-group label {
-  color: #d9e3f2;
+  color: #1111111;
   font-size: 12px;
   font-weight: 750;
 }
